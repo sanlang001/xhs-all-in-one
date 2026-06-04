@@ -2,13 +2,9 @@ services:
   - type: web
     name: xhs-all-in-one
     runtime: docker
-    plan: starter
+    plan: free
     autoDeploy: true
     healthCheckPath: /api/health
-    disk:
-      name: xhs-data
-      mountPath: /app/backend/app/storage
-      sizeGB: 5
     envVars:
       - key: PORT
         value: 8000
