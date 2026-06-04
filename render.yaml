@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: xhs-all-in-one
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    disk:
+      name: xhs-data
+      mountPath: /app/backend/app/storage
+      sizeGB: 5
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: FRONTEND_SERVE_STATIC
+        value: true
+      - key: DATABASE_TYPE
+        value: sqlite
+      - key: DATABASE_SQLITE_PATH
+        value: /app/backend/app/storage/spider_xhs.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FERNET_KEY
+        sync: false
+      - key: SCHEDULER_ENABLED
+        value: false
